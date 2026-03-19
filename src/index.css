@@ -1,14 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Noto Sans SC", ui-sans-serif, sans-serif;
-  --font-display: "Manrope", "Noto Sans SC", sans-serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Outfit", "Noto Sans SC", sans-serif;
 }
 
 :root {
-  color: #261f18;
-  background: #f6f0e5;
+  color-scheme: light;
+  --page-bg: #f6f1e8;
+  --paper: #fffaf2;
+  --paper-strong: #efe4d1;
+  --ink: #14261d;
+  --muted: #5d645d;
+  --forest: #1f5d46;
+  --line: rgba(31, 53, 41, 0.1);
+  --line-strong: rgba(31, 93, 70, 0.22);
 }
 
 html {
@@ -16,256 +23,35 @@ html {
 }
 
 body {
-  min-height: 100vh;
   margin: 0;
+  min-width: 320px;
   background:
-    radial-gradient(circle at top left, rgba(255, 246, 224, 0.92) 0, rgba(255, 246, 224, 0) 34%),
-    radial-gradient(circle at right 18% top 8%, rgba(170, 207, 161, 0.34) 0, rgba(170, 207, 161, 0) 26%),
-    linear-gradient(180deg, #fbf6ec 0%, #f6f0e5 56%, #efe1c7 100%);
+    radial-gradient(circle at top left, rgba(131, 173, 126, 0.18), transparent 22%),
+    radial-gradient(circle at right 20%, rgba(199, 149, 87, 0.12), transparent 18%),
+    var(--page-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-#root {
-  min-height: 100vh;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.section-shell {
-  width: min(1220px, calc(100% - 1.25rem));
-  margin-inline: auto;
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
-.page-flow {
-  display: grid;
-  gap: clamp(2rem, 3.8vw, 3.5rem);
-}
-
-.hero-section {
-  padding-top: clamp(5.4rem, 6.8vw, 6.75rem);
-}
-
-.content-section {
-  padding-block: clamp(2.1rem, 3.2vw, 3.2rem);
-}
-
-.compact-section {
-  padding-block: clamp(1.9rem, 3vw, 2.8rem);
-}
-
-.hero-grid,
-.tech-layout,
-.contact-layout {
-  align-items: start;
-}
-
-.hero-visual,
-.contact-panel,
-.form-panel,
-.footer-panel,
-.chart-card,
-.detail-card,
-.metric-card,
-.case-card {
-  height: 100%;
-}
-
-.hero-visual-frame {
-  min-height: clamp(340px, 42vw, 520px);
-  height: 100%;
-}
-
-.hero-visual-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.results-grid {
-  align-items: stretch;
-  grid-auto-rows: 1fr;
-}
-
-.case-card {
-  display: flex;
-  flex-direction: column;
-}
-
-.case-media {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
-}
-
-.case-media-image {
+img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transform: scale(1.06);
-  transition: transform 220ms ease;
+  max-width: 100%;
 }
 
-.case-card:hover .case-media-image {
-  transform: scale(1.1);
-}
-
-.case-content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.pipeline-card {
-  overflow: hidden;
-}
-
-.pipeline-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: center;
-}
-
-.chart-card {
-  border-radius: 28px;
-}
-
-.detail-card {
-  border-radius: 28px;
-}
-
-.contact-panel {
-  overflow: hidden;
-}
-
-.panel-card {
-  border: 1px solid rgba(123, 104, 84, 0.14);
-  border-radius: 32px;
-  background: rgba(255, 252, 247, 0.82);
-  box-shadow: 0 24px 70px -40px rgba(38, 31, 24, 0.45);
-  backdrop-filter: blur(16px);
-}
-
-.image-card {
-  border: 1px solid rgba(58, 85, 67, 0.16);
-  border-radius: 34px;
-  background: linear-gradient(145deg, #173d34, #0f2b24);
-  box-shadow: 0 34px 90px -44px rgba(16, 51, 40, 0.62);
-}
-
-.ambient-orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  opacity: 0.72;
-  animation: float-soft 16s ease-in-out infinite;
-}
-
-.ambient-orb-a {
-  top: 88px;
-  left: -60px;
-  width: 280px;
-  height: 280px;
-  background: rgba(241, 193, 118, 0.34);
-}
-
-.ambient-orb-b {
-  right: -70px;
-  top: 360px;
-  width: 360px;
-  height: 360px;
-  background: rgba(107, 155, 113, 0.28);
-  animation-delay: -6s;
-}
-
-.ambient-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(41, 53, 44, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(41, 53, 44, 0.05) 1px, transparent 1px);
-  background-size: 34px 34px;
-  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.72), transparent 88%);
-}
-
-.eyebrow {
-  font-size: 0.72rem;
-  font-weight: 900;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: #2f6a58;
-}
-
-.form-input {
-  width: 100%;
-  border: 1px solid rgba(124, 110, 92, 0.18);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.9);
-  padding: 1rem 1.15rem;
-  font-size: 0.98rem;
-  color: #201a14;
-  outline: none;
-  transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease,
-    background-color 160ms ease;
-}
-
-.form-input:focus {
-  border-color: rgba(47, 106, 88, 0.42);
-  box-shadow: 0 0 0 6px rgba(55, 128, 92, 0.1);
-  background: #fffdf8;
-}
-
-.form-input::placeholder {
-  color: #8a7e6f;
-}
-
-@media (min-width: 1280px) {
-  .contact-panel {
-    position: sticky;
-    top: 6.25rem;
-  }
-}
-
-@media (max-width: 1024px) {
-  .section-shell {
-    width: min(1220px, calc(100% - 1rem));
-  }
-
-  .hero-visual-frame {
-    min-height: 320px;
-  }
-}
-
-@media (max-width: 640px) {
-  .page-flow {
-    gap: 2rem;
-  }
-
-  .panel-card,
-  .image-card {
-    border-radius: 24px;
-  }
-
-  .hero-visual-frame {
-    min-height: 280px;
-  }
-
-  .case-media {
-    aspect-ratio: 4 / 3;
-  }
-}
-
-@keyframes float-soft {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: translate3d(0, 18px, 0);
-  }
+::selection {
+  background: rgba(31, 93, 70, 0.18);
 }
